@@ -50,10 +50,8 @@ const AnimationsModule = (() => {
 
     const roles = [
       'Software Engineer',
-      'Python Developer',
-      'Full Stack Developer',
-      'Backend Engineer',
-      'AI/ML Developer',
+      'AI & GenAI Developer',
+      'Backend Developer',
     ];
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -145,21 +143,26 @@ const AnimationsModule = (() => {
       });
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActive(entry.target.id);
-          }
-        });
-      },
-      {
-        threshold: 0.35,
-        rootMargin: '-80px 0px -40% 0px',
+    // Active = last section whose top has passed just under the fixed navbar
+    const list = Array.from(sections);
+    let ticking = false;
+    function update() {
+      ticking = false;
+      const line = 140;
+      let current = list[0].id;
+      list.forEach((sec) => {
+        if (sec.getBoundingClientRect().top <= line) current = sec.id;
+      });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        current = list[list.length - 1].id;
       }
-    );
-
-    sections.forEach((sec) => observer.observe(sec));
+      setActive(current);
+    }
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
   }
 
   /* ═══════════════════════════════════════════════════════

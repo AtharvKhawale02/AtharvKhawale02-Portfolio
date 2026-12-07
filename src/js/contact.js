@@ -13,7 +13,12 @@
 const ContactModule = (() => {
   /* ── Constants ──────────────────────────────────────────── */
   const FORM_ID         = 'contact-form';
-  const API_ENDPOINT    = '/api/contact';
+  const CFG             = window.PORTFOLIO_CONFIG || {};
+  /* Production API URL comes from js/config.js. Empty = no backend deployed,
+     so we use the mailto fallback instead of pretending a message was sent. */
+  const API_ENDPOINT    = (CFG.contactApiUrl || '').trim();
+  const CONTACT_EMAIL   = CFG.contactEmail || 'atharvkhawaleofficial@gmail.com';
+  const REQUEST_TIMEOUT = 15_000;
   const RATE_LIMIT_KEY  = 'ak-contact-last-send';
   const RATE_LIMIT_MS   = 60_000; // 60 seconds
   const MSG_MIN_CHARS   = 10;
@@ -148,7 +153,7 @@ const ContactModule = (() => {
       btn.disabled  = true;
       btn.setAttribute('aria-busy', 'true');
     } else {
-      btn.innerHTML = btn._originalText || 'Send Message';
+      btn.innerHTML = btn._originalText || 'Send message';
       btn.disabled  = false;
       btn.removeAttribute('aria-busy');
     }
@@ -199,6 +204,27 @@ const ContactModule = (() => {
     }, 1000);
   }
 
+  /* ── Email fallback (no backend configured) ─────────────── */
+  function buildMailto(payload) {
+    const body = `${payload.message}\n\n— ${payload.fullName} (${payload.email})`;
+    return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(payload.subject)}` +
+           `&body=${encodeURIComponent(body)}`;
+  }
+
+  function showFallback(form, payload) {
+    removeStatusMessage(form);
+    const el = document.createElement('div');
+    el.className = 'form-status form-status--info';
+    el.setAttribute('role', 'status');
+    const href = buildMailto(payload);
+    el.innerHTML = 'Direct sending is not set up yet, so nothing has been sent. ' +
+      '<a class="form-status__link" href="' + href.replace(/"/g, '&quot;') + '">Open your email app with this message pre-filled</a>' +
+      ' or write to <a class="form-status__link" href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>.';
+    form.insertAdjacentElement('afterend', el);
+    // Try to open the mail client directly as well (user gesture = submit)
+    window.location.href = href;
+  }
+
   /* ── Form submission ────────────────────────────────────── */
   async function handleSubmit(e) {
     const form = e.currentTarget;
@@ -230,15 +256,28 @@ const ContactModule = (() => {
       website:  form.elements['website']?.value.trim(),
     };
 
+    // Honeypot: real visitors never see this field
+    if (payload.website) return;
+
+    // No deployed backend configured -> honest fallback, never a fake success
+    if (!API_ENDPOINT) {
+      showFallback(form, payload);
+      return;
+    }
+
     isSubmitting = true;
     setLoadingState(form, true);
     removeStatusMessage(form);
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT);
 
     try {
       const response = await fetch(API_ENDPOINT, {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
         body:    JSON.stringify(payload),
+        signal:  controller.signal,
       });
 
       if (!response.ok) {
@@ -257,12 +296,16 @@ const ContactModule = (() => {
       );
     } catch (err) {
       console.error('[ContactModule] Submission error:', err);
+      const network = err.name === 'AbortError' || err instanceof TypeError;
       showStatusMessage(
         form,
         'error',
-        `Failed to send message: ${err.message || 'Please try again later.'}`
+        network
+          ? `Could not reach the server, so your message was not sent. Please try again or email ${CONTACT_EMAIL} directly.`
+          : `Failed to send message: ${err.message || 'Please try again later.'}`
       );
     } finally {
+      clearTimeout(timer);
       isSubmitting = false;
       setLoadingState(form, false);
     }

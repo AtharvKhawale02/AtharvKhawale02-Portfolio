@@ -16,49 +16,72 @@ const ProjectsModule = (() => {
   ═══════════════════════════════════════════════════════ */
   const projects = [
     {
+      id: 'agentos',
+      title: 'AGENTOS',
+      subtitle: 'Agentic AI System',
+      category: 'Generative AI | AI Agents | Multi-Agent Systems',
+      featured: true,
+      technologies: [],
+      description:
+        'An AI-powered agentic system that demonstrates practical AI agent workflows and ' +
+        'intelligent automation.',
+      highlights: [
+        'Focuses on practical AI agent workflows',
+        'Demonstrates intelligent automation with agents',
+      ],
+      sections: {
+        'Architecture':             '[Add confirmed architecture overview]',
+        'Implemented capabilities': '[Add only capabilities that are implemented today]',
+        'Planned capabilities':     '[Add roadmap items, clearly marked as planned]',
+        'Real-world use cases':     '[Add confirmed use cases]',
+        'Technology stack':         '[Add confirmed technologies]',
+      },
+      note: 'Detailed architecture, capabilities and screenshots will be added once the repository details are confirmed.',
+    },
+    {
       id: 'krishimitra',
       title: 'KrishiMitra',
       subtitle: 'AI-Powered Plant Disease Detection System',
-      category: 'Artificial Intelligence | Deep Learning | Research',
-      featured: true,
+      category: 'AI | Machine Learning | Deep Learning',
+      featured: false,
       technologies: [
-        'Python', 'CNN', 'Transformer Attention', 'Deep Learning',
-        'FastAPI', 'Django', 'Azure', 'Docker', 'GitHub Actions',
+        'Python', 'Deep Learning', 'CNN', 'Transformer Attention',
+        'Django', 'FastAPI', 'Azure', 'Docker', 'GitHub Actions',
       ],
       description:
-        'KrishiMitra is an AI-powered agricultural solution designed to detect plant diseases ' +
-        'through leaf image analysis and provide intelligent disease-related recommendations.',
+        'An AI-powered plant disease detection system that uses a hybrid deep-learning architecture ' +
+        'combining CNN and Transformer Attention to identify plant diseases from leaf images and ' +
+        'provide treatment recommendations.',
       highlights: [
-        'Developed a hybrid CNN-Transformer deep learning architecture',
-        'Combined CNN feature extraction with attention mechanisms',
-        'Worked on image preprocessing, segmentation, training, and evaluation',
-        'Developed backend APIs to serve model predictions',
-        'Worked on cloud deployment and CI/CD automation',
-        'Integrated AI-powered agricultural assistance',
+        'Hybrid CNN and Transformer Attention deep-learning architecture',
+        'Plant disease classification from leaf images',
+        'Treatment recommendation functionality',
+        'Image preprocessing, segmentation, training, and evaluation',
+        'Backend APIs to serve model predictions',
+        'Research paper published in JoANNLS, Volume 3, 2026',
       ],
-      achievement: 'Third Prize – National-Level Hackathon 2025',
       research:     true,
       publication:  true,
     },
     {
       id: 'nova',
       title: 'NOVA',
-      subtitle: 'Local Multi-Agent GenAI Assistant',
-      category: 'Generative AI | Agentic Systems | RAG',
+      subtitle: 'Local Multi-Agent AI Assistant',
+      category: 'Generative AI | Multi-Agent Systems | RAG',
       featured: false,
       technologies: [
-        'Python', 'Go', 'Llama 3.1', 'Ollama', 'Gemini API', 'ChromaDB', 'SQLite',
+        'Python', 'Go', 'Ollama', 'Llama 3.1', 'ChromaDB', 'SQLite', 'Gemini API',
       ],
       description:
-        'A locally oriented multi-agent AI assistant designed to support intelligent workflows, ' +
-        'contextual assistance, and task automation.',
+        'A custom local multi-agent AI assistant designed to orchestrate specialized agents ' +
+        'and support intelligent workflows.',
       highlights: [
-        'Designed Brain, Job, Voice, and Dashboard agents',
-        'Developed a native Go orchestration layer',
-        'Integrated Llama 3.1 through Ollama',
-        'Implemented RAG pipelines using ChromaDB',
-        'Integrated Gemini API capabilities',
-        'Explored context management and agent coordination',
+        'Custom native Go orchestration layer',
+        'Specialized agents for different responsibilities (Brain, Job, Voice, Dashboard)',
+        'Local LLM execution through Ollama with Llama 3.1',
+        'Retrieval-Augmented Generation using ChromaDB',
+        'Persistent data management using SQLite',
+        'Gemini API integration',
       ],
     },
     {
@@ -67,7 +90,7 @@ const ProjectsModule = (() => {
       subtitle: 'ML-Powered Academic Analysis',
       category: 'Machine Learning | Web Development',
       featured: false,
-      technologies: ['Python', 'Django', 'Scikit-learn', 'HTML', 'CSS', 'JavaScript'],
+      technologies: ['Python', 'Django', 'Scikit-learn', 'Render', 'HTML', 'CSS', 'JavaScript'],
       description:
         'A machine learning-powered web application designed to analyze student-related inputs ' +
         'and predict academic performance.',
@@ -134,6 +157,17 @@ const ProjectsModule = (() => {
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  /** Links for a project, read from the central config (js/config.js) */
+  function linksFor(id) {
+    const cfg = (window.PORTFOLIO_CONFIG && window.PORTFOLIO_CONFIG.projects) || {};
+    return cfg[id] || {};
+  }
+
+  /** A usable URL is a non-empty http(s) string — never '#' */
+  function isUrl(u) {
+    return typeof u === 'string' && /^https?:\/\//i.test(u.trim());
   }
 
   /** Find project object by id */
@@ -212,8 +246,9 @@ const ProjectsModule = (() => {
 
     /* ── Links ── */
     const linkButtons = [];
+    project = Object.assign({}, project, { links: linksFor(project.id) });
     if (project.links) {
-      if (project.links.github && project.links.github !== '#') {
+      if (isUrl(project.links.github)) {
         linkButtons.push(
           `<a href="${esc(project.links.github)}" target="_blank" rel="noopener noreferrer"
               class="modal-link modal-link--github">
@@ -236,15 +271,15 @@ const ProjectsModule = (() => {
              GitHub
            </a>`
         );
-      } else if (project.links.github === '#') {
+      } else {
         linkButtons.push(
-          `<span class="modal-link modal-link--github modal-link--placeholder" title="Coming soon">
-             GitHub (coming soon)
+          `<span class="modal-link modal-link--github modal-link--placeholder" title="Repository link not added yet">
+             GitHub repository link pending
            </span>`
         );
       }
 
-      if (project.links.live) {
+      if (isUrl(project.links.live)) {
         linkButtons.push(
           `<a href="${esc(project.links.live)}" target="_blank" rel="noopener noreferrer"
               class="modal-link modal-link--live">
@@ -261,7 +296,7 @@ const ProjectsModule = (() => {
         );
       }
 
-      if (project.links.paper && project.links.paper !== '#') {
+      if (isUrl(project.links.paper)) {
         linkButtons.push(
           `<a href="${esc(project.links.paper)}" target="_blank" rel="noopener noreferrer"
               class="modal-link modal-link--paper">
@@ -270,7 +305,7 @@ const ProjectsModule = (() => {
         );
       }
 
-      if (project.links.book && project.links.book !== '#') {
+      if (isUrl(project.links.book)) {
         linkButtons.push(
           `<a href="${esc(project.links.book)}" target="_blank" rel="noopener noreferrer"
               class="modal-link modal-link--book">
@@ -487,6 +522,28 @@ const ProjectsModule = (() => {
     });
   }
 
+  /* Fill every [data-project-links] container on the cards from config */
+  const GH_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.75-1.32-3.75-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.01-.7.08-.69.08-.69 1.12.08 1.72 1.15 1.72 1.15 1 1.71 2.62 1.22 3.26.93.1-.73.39-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3.01 0 4.28-2.62 5.23-5.11 5.5.4.35.76 1.03.76 2.08v3.11c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg>';
+  const EXT_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
+
+  function renderCardLinks() {
+    document.querySelectorAll('[data-project-links]').forEach((box) => {
+      const links = linksFor(box.getAttribute('data-project-links'));
+      const onDark = box.hasAttribute('data-on-dark');
+      const parts = [];
+      if (isUrl(links.github)) {
+        parts.push(`<a class="project-link" href="${esc(links.github)}" target="_blank" rel="noopener noreferrer">${GH_ICON} GitHub repository</a>`);
+      } else {
+        parts.push(`<span class="project-link project-link--pending" title="Repository link not added yet">${GH_ICON} Repository link pending</span>`);
+      }
+      if (isUrl(links.live)) {
+        parts.push(`<a class="project-link" href="${esc(links.live)}" target="_blank" rel="noopener noreferrer">Live demo ${EXT_ICON}</a>`);
+      }
+      box.className = 'project-links' + (onDark ? ' project-links--dark' : '');
+      box.innerHTML = parts.join('');
+    });
+  }
+
   /* ═══════════════════════════════════════════════════════
      FILTER FUNCTIONALITY
   ═══════════════════════════════════════════════════════ */
@@ -537,6 +594,7 @@ const ProjectsModule = (() => {
     initialized = true;
 
     modalContainer = document.getElementById('project-modal-container');
+    renderCardLinks();
     attachCardListeners();
     initFilters();
   }

@@ -245,6 +245,24 @@ const MainModule = (() => {
     }
   }
 
+  /* Hackathon photo/certificate: swap placeholder for the configured image */
+  function initHackathonImage() {
+    const cfg = window.PORTFOLIO_CONFIG || {};
+    const box = document.querySelector('[data-hackathon-media]');
+    if (!box || !cfg.hackathonImage) return;
+    const img = new Image();
+    img.className = 'hackathon-card__img';
+    img.alt = cfg.hackathonImageAlt || '';
+    img.decoding = 'async';
+    img.onload = () => {
+      const ph = box.querySelector('.hackathon-card__placeholder');
+      if (ph) ph.remove();
+      box.insertBefore(img, box.firstChild);
+    };
+    img.onerror = () => console.warn('[Portfolio] Hackathon image not found:', cfg.hackathonImage);
+    img.src = cfg.hackathonImage;
+  }
+
   /* ═══════════════════════════════════════════════════════
      6. INIT SEQUENCE
   ═══════════════════════════════════════════════════════ */
@@ -273,6 +291,7 @@ const MainModule = (() => {
     initMobileNav();
     initMobileThemeToggle();
     initSkillsFilter();
+    initHackathonImage();
     initKeyboardNav();
     initLazyImages();
     initResumeTracking();
