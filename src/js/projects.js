@@ -14,136 +14,275 @@ const ProjectsModule = (() => {
   /* ═══════════════════════════════════════════════════════
      PROJECT DATA
   ═══════════════════════════════════════════════════════ */
-  const projects = [
-    {
-      id: 'agentos',
-      title: 'AGENTOS',
-      subtitle: 'Agentic AI System',
-      category: 'Generative AI | AI Agents | Multi-Agent Systems',
-      featured: true,
-      technologies: [],
-      description:
-        'An AI-powered agentic system that demonstrates practical AI agent workflows and ' +
-        'intelligent automation.',
-      highlights: [
-        'Focuses on practical AI agent workflows',
-        'Demonstrates intelligent automation with agents',
-      ],
-      sections: {
-        'Architecture':             '[Add confirmed architecture overview]',
-        'Implemented capabilities': '[Add only capabilities that are implemented today]',
-        'Planned capabilities':     '[Add roadmap items, clearly marked as planned]',
-        'Real-world use cases':     '[Add confirmed use cases]',
-        'Technology stack':         '[Add confirmed technologies]',
-      },
-      note: 'Detailed architecture, capabilities and screenshots will be added once the repository details are confirmed.',
+const projects = [
+  {
+    id: 'agentos',
+    title: 'AGENTOS',
+    subtitle: 'Agentic AI System',
+    category: 'Generative AI | AI Agents | Multi-Agent Systems',
+    featured: true,
+    technologies: [
+      'Python',
+      'Generative AI',
+      'LLMs',
+      'Gemini API',
+      'AI Agents',
+      'Tool Calling',
+      'Agentic Workflows',
+    ],
+    description:
+      'AGENTOS is an experimental agentic AI system focused on exploring how intelligent AI agents can interact with tools, process information, and automate practical development workflows.',
+    highlights: [
+      'Exploration of autonomous AI agent workflows',
+      'Tool-assisted AI interactions and task execution',
+      'Practical implementation of agentic AI concepts',
+      'AI Developer Assistant for codebase exploration and understanding',
+      'Experimentation with LLM-powered automation',
+    ],
+    sections: {
+      'Architecture':
+        'An LLM-powered agentic architecture designed around AI agents, tool interactions, and task-oriented workflows.',
+      'Implemented capabilities':
+        'Experimental agent workflows and an AI Developer Assistant concept for exploring codebases, locating relevant implementation files, and explaining code.',
+      'Planned capabilities':
+        'Expanded agent orchestration, additional specialized agents, improved tool integrations, persistent context, and more advanced automation workflows.',
+      'Real-world use cases':
+        'Developer assistance, codebase exploration, understanding existing implementations, and automating repetitive development tasks.',
+      'Technology stack':
+        'Python, Gemini API, Large Language Models, AI Agents, and tool-assisted workflows.',
     },
-    {
-      id: 'krishimitra',
-      title: 'KrishiMitra',
-      subtitle: 'AI-Powered Plant Disease Detection System',
-      category: 'AI | Machine Learning | Deep Learning',
-      featured: false,
-      technologies: [
-        'Python', 'Deep Learning', 'CNN', 'Transformer Attention',
-        'Django', 'FastAPI', 'Azure', 'Docker', 'GitHub Actions',
-      ],
-      description:
-        'An AI-powered plant disease detection system that uses a hybrid deep-learning architecture ' +
-        'combining CNN and Transformer Attention to identify plant diseases from leaf images and ' +
-        'provide treatment recommendations.',
-      highlights: [
-        'Hybrid CNN and Transformer Attention deep-learning architecture',
-        'Plant disease classification from leaf images',
-        'Treatment recommendation functionality',
-        'Image preprocessing, segmentation, training, and evaluation',
-        'Backend APIs to serve model predictions',
-        'Research paper published in JoANNLS, Volume 3, 2026',
-      ],
-      research:     true,
-      publication:  true,
-    },
-    {
-      id: 'nova',
-      title: 'NOVA',
-      subtitle: 'Local Multi-Agent AI Assistant',
-      category: 'Generative AI | Multi-Agent Systems | RAG',
-      featured: false,
-      technologies: [
-        'Python', 'Go', 'Ollama', 'Llama 3.1', 'ChromaDB', 'SQLite', 'Gemini API',
-      ],
-      description:
-        'A custom local multi-agent AI assistant designed to orchestrate specialized agents ' +
-        'and support intelligent workflows.',
-      highlights: [
-        'Custom native Go orchestration layer',
-        'Specialized agents for different responsibilities (Brain, Job, Voice, Dashboard)',
-        'Local LLM execution through Ollama with Llama 3.1',
-        'Retrieval-Augmented Generation using ChromaDB',
-        'Persistent data management using SQLite',
-        'Gemini API integration',
-      ],
-    },
-    {
-      id: 'student-prediction',
-      title: 'Student Performance Prediction System',
-      subtitle: 'ML-Powered Academic Analysis',
-      category: 'Machine Learning | Web Development',
-      featured: false,
-      technologies: ['Python', 'Django', 'Scikit-learn', 'Render', 'HTML', 'CSS', 'JavaScript'],
-      description:
-        'A machine learning-powered web application designed to analyze student-related inputs ' +
-        'and predict academic performance.',
-      highlights: [
-        'Developed a Django web application',
-        'Integrated Scikit-learn models',
-        'Implemented prediction functionality',
-        'Deployed on Render',
-        'Configured HTTPS, TLS/SSL, and DNS',
-      ],
-    },
-    {
-      id: 'placement-automation',
-      title: 'Placement Automation & Report Management',
-      subtitle: 'Centralized Placement Workflow',
-      category: 'Full Stack Development | Workflow Automation',
-      featured: false,
-      technologies: ['[Add tech stack]'],
-      description:
-        'An application focused on simplifying placement-related operations and organizing ' +
-        'placement information and reporting through a centralized digital workflow.',
-      highlights: [
-        'Centralized placement information management',
-        'Student and placement record organization',
-        'Report generation and management',
-        'Structured data handling',
-        'Administrative workflow management',
-        'Simplified access to placement information',
-      ],
-      note: 'Technology stack and additional details to be updated upon complete implementation.',
-    },
-    {
-      id: 'tailored-fitting',
-      title: 'Tailored Fitting',
-      subtitle: 'Custom Tailoring Business Application',
-      category: 'Application Development | Software Engineering',
-      featured: false,
-      technologies: ['[Add tech stack]'],
-      description:
-        'A tailoring-related business application. Its confirmed purpose, workflows, modules, data model, and technical implementation have not yet been supplied.',
-      sections: {
-        'Core Purpose':             '[Add confirmed purpose]',
-        'Business Problem':         '[Add confirmed problem]',
-        'Functional Modules':       '[Add confirmed modules]',
-        'User Workflow':            '[Add confirmed workflow]',
-        'Data Management':          '[Add confirmed data details]',
-        'Technical Implementation': '[Add confirmed implementation]',
-        'Engineering Contribution': '[Add confirmed contribution]',
-      },
-      note: 'Project details are placeholders until the implementation is confirmed.',
-    },
-  ];
+    note:
+      'AGENTOS is an evolving project. Features under development are intentionally separated from implemented functionality.',
+  },
 
+  {
+    id: 'krishimitra',
+    title: 'KrishiMitra',
+    subtitle: 'AI-Powered Plant Disease Detection System',
+    category: 'AI | Machine Learning | Deep Learning',
+    featured: false,
+    technologies: [
+      'Python',
+      'Deep Learning',
+      'CNN',
+      'Transformer Attention',
+      'Django',
+      'Django REST Framework',
+      'FastAPI',
+      'Gemini API',
+      'Azure',
+      'Docker',
+      'GitHub Actions',
+    ],
+    description:
+      'An AI-powered agricultural solution that identifies plant diseases from leaf images using a hybrid deep-learning architecture combining Convolutional Neural Networks and Transformer Attention. The system aims to help farmers identify diseases early and access relevant treatment recommendations.',
+    highlights: [
+      'Hybrid CNN and Transformer Attention architecture',
+      'Plant disease classification using leaf images',
+      'Image preprocessing, augmentation, and model evaluation',
+      'Disease identification with prediction confidence',
+      'Treatment recommendation functionality',
+      'Django REST API for model integration',
+      'Gemini-powered agricultural assistance',
+      'Research paper published in JoANNLS, Volume 3, 2026',
+    ],
+    research: true,
+    publication: true,
+
+    sections: {
+      'Architecture':
+        'A hybrid deep-learning pipeline combining CNN-based local feature extraction with Transformer Attention for capturing global relationships in plant leaf images.',
+      'Implemented capabilities':
+        'Plant leaf image processing, disease classification, model training and evaluation, prediction APIs, and treatment recommendation workflows.',
+      'Model Development':
+        'Utilizes image resizing, normalization, augmentation, CNN feature extraction, Transformer Attention, and attention-guided feature fusion.',
+      'Real-world use cases':
+        'Early plant disease identification, agricultural assistance, and providing accessible disease-related recommendations to farmers.',
+      'Technology stack':
+        'Python, CNN, Transformer Attention, Django, Django REST Framework, FastAPI, Gemini API, Azure, Docker, and GitHub Actions.',
+      'Research & Publication':
+        'Research work titled Development of a Hybrid Deep-Learning Algorithm for Detection of Diseases in Tree Leaves, published in JoANNLS, Volume 3, 2026.',
+    },
+  },
+
+  {
+    id: 'nova',
+    title: 'NOVA',
+    subtitle: 'Local Multi-Agent AI Assistant',
+    category: 'Generative AI | Multi-Agent Systems | RAG',
+    featured: false,
+    technologies: [
+      'Python',
+      'Go',
+      'Ollama',
+      'Llama 3.1',
+      'Gemini API',
+      'ChromaDB',
+      'SQLite',
+      'Retrieval-Augmented Generation',
+      'Multi-Agent Systems',
+    ],
+    description:
+      'NOVA is a custom multi-agent AI assistant designed to coordinate specialized agents and support intelligent workflows. It combines local LLM execution, cloud-based AI integration, and Retrieval-Augmented Generation to provide a flexible AI assistant architecture.',
+    highlights: [
+      'Custom native Go orchestration layer',
+      'Specialized agents for Brain, Job, Voice, and Dashboard responsibilities',
+      'Local LLM execution using Ollama and Llama 3.1',
+      'Gemini API integration for additional AI capabilities',
+      'Retrieval-Augmented Generation using ChromaDB',
+      'Persistent data management using SQLite',
+      'Custom agent architecture without LangChain or LangGraph',
+    ],
+
+    sections: {
+      'Architecture':
+        'A multi-agent architecture with a native Go orchestration layer coordinating specialized AI components and Python-based AI functionality.',
+      'Implemented capabilities':
+        'Local LLM integration, Gemini API integration, ChromaDB-based retrieval, SQLite persistence, and specialized agent components.',
+      'Specialized Agents':
+        'Brain Agent for general intelligence, Job Agent for job-related workflows, Voice Agent for voice-related functionality, and Dashboard Agent for dashboard-related operations.',
+      'Local AI Processing':
+        'Runs Llama 3.1 locally through Ollama, providing an approach to AI processing that does not depend entirely on external model APIs.',
+      'Memory & Knowledge':
+        'ChromaDB supports vector-based retrieval, while SQLite provides persistent structured data storage.',
+      'Real-world use cases':
+        'Personal AI assistance, information retrieval, job-related workflows, specialized task delegation, and intelligent automation.',
+      'Technology stack':
+        'Python, Go, Ollama, Llama 3.1, Gemini API, ChromaDB, and SQLite.',
+    },
+  },
+
+  {
+    id: 'student-prediction',
+    title: 'Student Performance Prediction System',
+    subtitle: 'ML-Powered Academic Analysis',
+    category: 'Machine Learning | Web Development',
+    featured: false,
+    technologies: [
+      'Python',
+      'Machine Learning',
+      'Scikit-learn',
+      'Django',
+      'HTML',
+      'CSS',
+      'JavaScript',
+      'Render',
+      'HTTPS',
+      'SSL/TLS',
+      'DNS',
+    ],
+    description:
+      'A machine learning-powered web application developed to analyze student-related inputs and predict academic performance. The application integrates machine learning functionality into a Django-based web interface.',
+    highlights: [
+      'Developed a Django-based web application',
+      'Integrated Scikit-learn machine learning models',
+      'Implemented academic performance prediction functionality',
+      'Connected machine learning predictions with the web interface',
+      'Deployed the application on Render',
+      'Configured custom domain, DNS, HTTPS, and SSL/TLS',
+    ],
+
+    sections: {
+      'Architecture':
+        'A Django-based web application integrating a Scikit-learn machine learning component for academic performance prediction.',
+      'Implemented capabilities':
+        'Student-related input processing, machine learning-based prediction functionality, and web-based interaction.',
+      'Machine Learning':
+        'Uses Scikit-learn to integrate machine learning models into the application. The specific algorithm and training configuration are not included in the available project details.',
+      'Real-world use cases':
+        'Academic performance analysis and student performance prediction.',
+      'Deployment & Infrastructure':
+        'Deployed using Render with custom domain configuration, DNS management, HTTPS, and SSL/TLS.',
+      'Technology stack':
+        'Python, Django, Scikit-learn, HTML, CSS, JavaScript, and Render.',
+    },
+  },
+
+  {
+    id: 'placement-automation',
+    title: 'Placement Automation & Report Management',
+    subtitle: 'Centralized Placement Workflow',
+    category: 'Full Stack Development | Workflow Automation',
+    featured: false,
+    technologies: [
+      'Full Stack Development',
+      'Database Management',
+      'Workflow Automation',
+      'Report Management',
+    ],
+    description:
+      'A placement management application focused on digitizing and organizing placement-related information through a centralized platform. The project addresses administrative workflows, student placement records, and structured reporting.',
+    highlights: [
+      'Centralized placement information management',
+      'Digital organization of student placement records',
+      'Structured placement data management',
+      'Placement report management',
+      'Administrative workflow organization',
+      'Reduced dependency on scattered manual records',
+    ],
+
+    sections: {
+      'Architecture':
+        'A centralized application concept for managing placement information, student records, and administrative reporting workflows.',
+      'Implemented capabilities':
+        'Placement information organization and report management features, subject to the current implementation.',
+      'Core Modules':
+        'Student placement records, placement information management, administrative operations, and reporting.',
+      'Real-world use cases':
+        'College placement departments, placement coordinators, and administrative teams managing student placement information.',
+      'Technology stack':
+        'Full-stack application development, database management, and workflow automation. Specific frameworks and libraries are pending confirmation.',
+      'Engineering Focus':
+        'Organizing placement-related information into a structured digital workflow.',
+    },
+
+    note:
+      'Frameworks, database technologies, and individual module implementations will be updated after confirming the project repository.',
+  },
+
+  {
+    id: 'tailored-fitting',
+    title: 'Tailored Fitting',
+    subtitle: 'Custom Tailoring Business Application',
+    category: 'Application Development | Software Engineering',
+    featured: false,
+    technologies: [
+      'Application Development',
+      'Database Management',
+      'Business Process Digitization',
+      'Software Engineering',
+    ],
+    description:
+      'A software application project focused on a tailoring-related business domain. The project is included in the portfolio to demonstrate application development experience and practical software engineering work.',
+    highlights: [
+      'Tailoring business application development',
+      'Software-based business process management',
+      'Application workflow development',
+      'Structured application design',
+      'Business-oriented software engineering',
+    ],
+
+    sections: {
+      'Core Purpose':
+        'Development of a software application for a tailoring-related business domain.',
+      'Business Problem':
+        'The specific business problem and operational challenges addressed by the application require confirmation.',
+      'Functional Modules':
+        'Project-specific modules and their functionality are pending implementation details.',
+      'User Workflow':
+        'The actual user journeys and operational workflows require confirmation.',
+      'Data Management':
+        'The database structure, entities, relationships, and data management approach require confirmation.',
+      'Technical Implementation':
+        'Frameworks, programming languages, APIs, database technologies, and deployment details require confirmation.',
+      'Engineering Contribution':
+        'Project-specific development responsibilities and engineering contributions require confirmation.',
+    },
+
+    note:
+      'Detailed technical information will be added after reviewing the actual implementation to ensure that the portfolio accurately represents the project.',
+  },
+];
   /* ═══════════════════════════════════════════════════════
      HELPERS
   ═══════════════════════════════════════════════════════ */

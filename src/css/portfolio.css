@@ -1600,3 +1600,17 @@ a.project-link:hover {
 .section--dark .contact-info-card__icon { color: var(--accent-saffron); background: rgba(214, 154, 50, 0.12); }
 
 .contact__form-wrap .form-status { margin-top: 16px; }
+
+/* ── Hero portrait ───────────────────────────────────────── */
+.hero__avatar-frame {
+  aspect-ratio: 4 / 5;
+  height: auto;
+}
+
+.hero__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
